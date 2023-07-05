@@ -94,9 +94,9 @@ const registerWebauthn = async (userId) => {
       "Authorization": `Bearer ${getToken()}`
     },
     body: JSON.stringify({
-      authenticatorAttachment: "platform",
+      authenticatorAttachment: "cross-platform",
       requireResidentKey: "false",
-      userVerification: "preferred",
+      userVerification: "required",
     })
   })
   const final = await response.json();
