@@ -73,7 +73,7 @@ adminClient.registerTokenProvider({
 });
 
 const getDevices = async (userId) => {
-  const url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/devices`
+  const url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/devices`
   const response = await fetch(url, {
    method: "GET",
    headers: {
@@ -86,7 +86,7 @@ const getDevices = async (userId) => {
 }
 
 const registerWebauthn = async (userId) => {
-  const url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/webauthn/register`;
+  const url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/webauthn/register`;
   const response = await fetch(url, {
     method: "POST",
     headers: {
@@ -105,7 +105,7 @@ const registerWebauthn = async (userId) => {
 }
 
 const verifyWebauthn = async (userId, requestId, webAuthnResponse) => {
-  const url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/webauthn/verify`;
+  const url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/webauthn/verify`;
   const response = await fetch(url, {
     method: "POST",
     headers: {
@@ -120,7 +120,7 @@ const verifyWebauthn = async (userId, requestId, webAuthnResponse) => {
 }
 
 const registerUaf = async (userId) => {
-  const url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/uaf/register`;
+  const url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/uaf/register`;
   const response = await fetch(url, {
     method: "POST",
     headers: {
@@ -137,9 +137,9 @@ const deregisterDevice = async (userId, deviceId, authenticatorType) => {
   let url;
 
   if (authenticatorType === "WEBAUTHN") {
-    url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/webauthn/${deviceId}`
+    url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/webauthn/${deviceId}`
   } else if (authenticatorType === "FIDO_UAF") {
-    url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/uaf/${deviceId}`
+    url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/uaf/${deviceId}`
   }
 
   const response = await fetch(url, {
@@ -158,9 +158,9 @@ const renameDevice = async (userId, deviceId, authenticatorType, newName) => {
   let url;
 
   if (authenticatorType === "WEBAUTHN") {
-    url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/webauthn/${deviceId}`
+    url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/webauthn/${deviceId}`
   } else if (authenticatorType === "FIDO_UAF") {
-    url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/uaf/${deviceId}`
+    url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/devices/uaf/${deviceId}`
   }
 
   const response = await fetch(url, {
@@ -179,7 +179,7 @@ const renameDevice = async (userId, deviceId, authenticatorType, newName) => {
 }
 
 const getLastUafRequest = async (userId) => {
-  const url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/uaf/status`;
+  const url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/uaf/status`;
   const response = await fetch(url, {
     method: "GET",
     headers: {
@@ -193,7 +193,7 @@ const getLastUafRequest = async (userId) => {
 }
 
 const cancelUaf = async (userId) => {
-  const url = `${_kc.authServerUrl}realms/react-keycloak/hanko/${getRealm()}/${userId}/uaf/cancel`;
+  const url = `${_kc.authServerUrl}/admin/realms/react-keycloak/hanko/${getRealm()}/${userId}/uaf/cancel`;
   const response = await fetch(url, {
     method: "DELETE",
     headers: {

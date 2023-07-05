@@ -22,14 +22,14 @@ function Users() {
 
   return (
     <>
-      <Container fluid flex>
+      <Container fluid>
         <Row>
           <Col>
             <h2>Users:</h2>
           </Col>
         </Row>
         {usersLoading ?
-          <Row justify-content-center>
+          <Row>
             <Col className="d-flex justify-content-center">
               <Spinner />
               <span>Loading users ...</span>

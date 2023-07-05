@@ -31,15 +31,18 @@ function UserDetails() {
 
   async function registerWebAuthn() {
     const registrationResponse = await KeycloakService.hanko.registerWebauthn(userId);
-    const webauthnResponse = await new HankoWebAuthn().createCredentials(registrationResponse.request);
+    const hankoWebAuthn = new HankoWebAuthn();
+    const webauthnResponse = await hankoWebAuthn.createCredentials(registrationResponse.request);
     await KeycloakService.hanko.verifyWebauthn(userId, registrationResponse.id, webauthnResponse)
     const devices = await fetchDevices();
     setDevices(devices)
   }
 
   async function registerUaf() {
+    setLastUafRequestLoading(true);
     const registrationResponse = await KeycloakService.hanko.registerUaf(userId);
     setLastUafRequest(registrationResponse);
+    setLastUafRequestLoading(false);
   }
 
   async function cancelUaf() {
@@ -79,7 +82,7 @@ function UserDetails() {
         setLastUafRequest(request);
       }
     }).finally(() => setLastUafRequestLoading(false));
-  }, [fetchDevices]);
+  }, [fetchDevices, fetchLastUafRequest]);
 
   return (
     <>
@@ -158,14 +161,14 @@ function UserDetails() {
         </Row>
         <Row>
           <Col>
-            <h2>Pending Uaf Request</h2>
+            <h2>Last UAF/Authenticator App Request:</h2>
           </Col>
         </Row>
         {lastUafRequestLoading ?
-          <Row justify-content-center>
+          <Row>
             <Col className="d-flex justify-content-center">
               <Spinner/>
-              <span>Loading last UAF request ...</span>
+              <span>Loading request ...</span>
             </Col>
           </Row>
           :
@@ -198,7 +201,7 @@ function UserDetails() {
                   </tr>
                   :
                   <tr >
-                    <td colSpan="4">No pending request</td>
+                    <td colSpan="4">No request found</td>
                   </tr>
                 }
                 </tbody>
