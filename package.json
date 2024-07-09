@@ -10,10 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@keycloak/keycloak-admin-client": "^21.1.1",
+    "@keycloak/keycloak-admin-client": "^24.0.5",
     "bootstrap": "^5.3.0",
     "hanko-webauthn": "1.2.0",
-    "keycloak-js": "^21.1.1",
+    "keycloak-js": "^24.0.5",
     "react": "^18.2.0",
     "react-bootstrap": "^2.7.4",
     "react-bootstrap-icons": "^1.10.3",
