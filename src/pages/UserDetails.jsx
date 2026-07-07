@@ -5,11 +5,13 @@ import {Button, Col, Container, Row, Spinner, Table} from "react-bootstrap";
 import {HankoWebAuthn} from "hanko-webauthn";
 import {Trash} from "react-bootstrap-icons";
 import EditDeviceModal from "../components/EditDeviceModal.jsx";
+import QRCode from "qrcode";
 
 function UserDetails() {
   const [devices, setDevices] = useState([]);
   const [lastUafRequest, setLastUafRequest] = useState(null);
   const [editedDevice, setEditedDevice] = useState(null);
+  const [qrCode, setQrCode] = useState(null);
   const [showEditDeviceModal, setShowEditDeviceModal] = useState(false);
   const [devicesLoading, setDevicesLoading] = useState(false);
   const [lastUafRequestLoading, setLastUafRequestLoading] = useState(false);
@@ -68,6 +70,15 @@ function UserDetails() {
         setShowEditDeviceModal(false);
       });
   }
+
+  useEffect(() => {
+    if (!lastUafRequest) {
+      return;
+    }
+    QRCode.toDataURL(lastUafRequest.links.find(link => link.rel === "status").href).then((qrCodeData) => {
+      setQrCode(qrCodeData);
+    });
+  }, [lastUafRequest]);
 
   useEffect(() => {
     setDevicesLoading(true);
@@ -195,7 +206,7 @@ function UserDetails() {
                     </td>
                     <td>
                       <Button variant="link">
-                        <img src={lastUafRequest.links.find(link => link.rel === "qrcode").href} />
+                        <img src={qrCode} />
                       </Button>
                     </td>
                   </tr>

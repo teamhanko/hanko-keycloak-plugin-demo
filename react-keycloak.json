@@ -380,14 +380,15 @@
   "users" : [ {
     "id" : "7d7f5d55-af41-40f1-afd1-3ba2029889c0",
     "username" : "admin1",
-    "firstName" : "",
-    "lastName" : "",
+    "firstName" : "admin",
+    "lastName" : "one",
     "email" : "admin1@example.com",
     "emailVerified" : true,
     "attributes" : {
-      "HANKO_ENROLLMENT_UAF_REQUEST_ID" : [ "wZDN6LxTivkIot7ril5DOHgDp918ow5qsGWLJThtjJUF" ],
+      "HANKO_REQUEST_ID" : [ "xlW46RkJiY5W7uHmx2TxLKyr6MJfo0BJqGFFnSy3nFkF" ],
+      "HANKO_ENROLLMENT_WEBAUTHN_REQUEST_ID" : [ "czZ4e8hf8LikdssBCdEwa1o3Tz3f4za5LaKeQwVaaPQF" ],
       "HANKO_REGISTRATION_ID" : [ "5509519c-25e6-4395-8e1e-17480910399b" ],
-      "HANKO_ENROLLMENT_WEBAUTHN_REQUEST_ID" : [ "v0SCqlom2WTsjk1QnjDr5f4FPVFQRwFl4cdwiRZUF1gF" ]
+      "HANKO_ENROLLMENT_UAF_REQUEST_ID" : [ "kpAosNppGPMOkdnxkm74xtCGaFtVZiU6bpygOq0heo0F" ]
     },
     "enabled" : true,
     "createdTimestamp" : 1687526795469,
@@ -396,8 +397,8 @@
       "id" : "2ab04d93-2afb-4d8b-a44e-84de8cebe4ab",
       "type" : "password",
       "userLabel" : "My password",
-      "createdDate" : 1769608794334,
-      "secretData" : "{\"value\":\"72kR7FmOxDoMGbObypMVniPCuV7NTXpf5nTAsnYEFUs=\",\"salt\":\"G7s5DmqUwPBsuqJBVHj38Q==\",\"additionalParameters\":{}}",
+      "createdDate" : 1783344446462,
+      "secretData" : "{\"value\":\"DQzXJns9ue0mwUeu58qtkJTjodFXYeVE4lSgBl1HsuE=\",\"salt\":\"ao0LZZiOwQkJRH3SnaIfBg==\",\"additionalParameters\":{}}",
       "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
     } ],
     "disableableCredentialTypes" : [ ],
@@ -411,8 +412,8 @@
   }, {
     "id" : "8c571949-e65a-4812-8d5b-f0beea7b20fc",
     "username" : "user1",
-    "firstName" : "User",
-    "lastName" : "Eins",
+    "firstName" : "user",
+    "lastName" : "one",
     "email" : "user1@example.com",
     "emailVerified" : true,
     "enabled" : true,
@@ -422,8 +423,8 @@
       "id" : "c938bddf-b4ad-4641-b962-c1d5f256753d",
       "type" : "password",
       "userLabel" : "My password",
-      "createdDate" : 1769606987756,
-      "secretData" : "{\"value\":\"s/QNWoIomG3Y0V+REv+uIYaRFb5ATovpeMDHhc7Nz8c=\",\"salt\":\"XEzevNLVEB30Z8qUNOckoQ==\",\"additionalParameters\":{}}",
+      "createdDate" : 1783344433894,
+      "secretData" : "{\"value\":\"xzgCj/Gc+XAmxaDDLIfW16dPcDpVpY+PP7RbKVcbxvI=\",\"salt\":\"DxdF2wDdxnqWp1pL8sUtXw==\",\"additionalParameters\":{}}",
       "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
     } ],
     "disableableCredentialTypes" : [ ],
@@ -597,24 +598,31 @@
     "frontchannelLogout" : true,
     "protocol" : "openid-connect",
     "attributes" : {
+      "logout.confirmation.enabled" : "false",
+      "id.token.as.detached.signature" : "false",
       "client.secret.creation.time" : "1686916340",
+      "client.introspection.response.allow.jwt.claim.enabled" : "false",
+      "standard.token.exchange.enabled" : "false",
       "post.logout.redirect.uris" : "+",
+      "frontchannel.logout.session.required" : "true",
       "oauth2.device.authorization.grant.enabled" : "false",
       "backchannel.logout.revoke.offline.tokens" : "false",
       "use.refresh.tokens" : "true",
       "realm_client" : "false",
       "oidc.ciba.grant.enabled" : "false",
+      "client.use.lightweight.access.token.enabled" : "false",
       "backchannel.logout.session.required" : "true",
       "client_credentials.use_refresh_token" : "false",
+      "request.object.required" : "not required",
+      "access.token.header.type.rfc9068" : "false",
       "require.pushed.authorization.requests" : "false",
       "tls.client.certificate.bound.access.tokens" : "false",
       "acr.loa.map" : "{}",
       "display.on.consent.screen" : "false",
-      "token.response.type.bearer.lower-case" : "false"
+      "token.response.type.bearer.lower-case" : "false",
+      "dpop.bound.access.tokens" : "false"
     },
-    "authenticationFlowBindingOverrides" : {
-      "browser" : "73ad56fe-269c-4ad0-bfb0-14918f88070f"
-    },
+    "authenticationFlowBindingOverrides" : { },
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
     "defaultClientScopes" : [ "web-origins", "acr", "roles", "profile", "basic", "email" ],
@@ -1263,7 +1271,7 @@
     "strictTransportSecurity" : "max-age=31536000; includeSubDomains"
   },
   "smtpServer" : { },
-  "loginTheme" : "kvsh",
+  "loginTheme" : "keycloak-with-hanko",
   "accountTheme" : "kvsh",
   "adminTheme" : "",
   "emailTheme" : "",
@@ -1324,7 +1332,7 @@
       "subType" : "authenticated",
       "subComponents" : { },
       "config" : {
-        "allowed-protocol-mapper-types" : [ "saml-role-list-mapper", "oidc-usermodel-property-mapper", "saml-user-property-mapper", "saml-user-attribute-mapper", "oidc-address-mapper", "oidc-full-name-mapper", "oidc-usermodel-attribute-mapper", "oidc-sha256-pairwise-sub-mapper" ]
+        "allowed-protocol-mapper-types" : [ "oidc-sha256-pairwise-sub-mapper", "saml-user-property-mapper", "oidc-usermodel-property-mapper", "saml-user-attribute-mapper", "oidc-full-name-mapper", "oidc-address-mapper", "oidc-usermodel-attribute-mapper", "saml-role-list-mapper" ]
       }
     }, {
       "id" : "6d266297-1ea0-4cb0-89b6-f5bbe8651554",
@@ -1333,7 +1341,7 @@
       "subType" : "anonymous",
       "subComponents" : { },
       "config" : {
-        "allowed-protocol-mapper-types" : [ "oidc-usermodel-attribute-mapper", "saml-user-attribute-mapper", "oidc-full-name-mapper", "saml-user-property-mapper", "oidc-usermodel-property-mapper", "oidc-sha256-pairwise-sub-mapper", "oidc-address-mapper", "saml-role-list-mapper" ]
+        "allowed-protocol-mapper-types" : [ "oidc-usermodel-attribute-mapper", "oidc-address-mapper", "oidc-full-name-mapper", "saml-role-list-mapper", "oidc-sha256-pairwise-sub-mapper", "saml-user-property-mapper", "oidc-usermodel-property-mapper", "saml-user-attribute-mapper" ]
       }
     }, {
       "id" : "7c54d133-f0da-4481-a124-8bcf378f4fc5",
@@ -1434,28 +1442,6 @@
       "userSetupAllowed" : false
     } ]
   }, {
-    "id" : "de37b25b-a5c9-4a9d-b089-073671408a17",
-    "alias" : "Authentication",
-    "description" : "Authentication",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticatorFlow" : true,
-      "requirement" : "ALTERNATIVE",
-      "priority" : 0,
-      "autheticatorFlow" : true,
-      "flowAlias" : "Passwordless",
-      "userSetupAllowed" : false
-    }, {
-      "authenticatorFlow" : true,
-      "requirement" : "ALTERNATIVE",
-      "priority" : 1,
-      "autheticatorFlow" : true,
-      "flowAlias" : "Password",
-      "userSetupAllowed" : false
-    } ]
-  }, {
     "id" : "a602c6cb-9509-44e3-b565-e7c58a80290d",
     "alias" : "Browser - Conditional OTP",
     "description" : "Flow to determine if the OTP is required for the authentication",
@@ -1475,124 +1461,6 @@
       "requirement" : "REQUIRED",
       "priority" : 20,
       "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    } ]
-  }, {
-    "id" : "73ad56fe-269c-4ad0-bfb0-14918f88070f",
-    "alias" : "Copy of browser with hanko with pw with role",
-    "description" : "browser based authentication with hanko",
-    "providerId" : "basic-flow",
-    "topLevel" : true,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticator" : "auth-cookie",
-      "authenticatorFlow" : false,
-      "requirement" : "ALTERNATIVE",
-      "priority" : 10,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    }, {
-      "authenticator" : "auth-spnego",
-      "authenticatorFlow" : false,
-      "requirement" : "DISABLED",
-      "priority" : 20,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    }, {
-      "authenticator" : "identity-provider-redirector",
-      "authenticatorFlow" : false,
-      "requirement" : "ALTERNATIVE",
-      "priority" : 25,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    }, {
-      "authenticatorFlow" : true,
-      "requirement" : "ALTERNATIVE",
-      "priority" : 30,
-      "autheticatorFlow" : true,
-      "flowAlias" : "Copy of browser with hanko with pw with role browser with hanko with pw forms",
-      "userSetupAllowed" : false
-    } ]
-  }, {
-    "id" : "4c117758-694e-4f65-9c68-f57f572b175b",
-    "alias" : "Copy of browser with hanko with pw with role Authentication",
-    "description" : "Authentication",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticatorFlow" : true,
-      "requirement" : "ALTERNATIVE",
-      "priority" : 1,
-      "autheticatorFlow" : true,
-      "flowAlias" : "Copy of browser with hanko with pw with role Passwordless",
-      "userSetupAllowed" : false
-    }, {
-      "authenticatorFlow" : true,
-      "requirement" : "ALTERNATIVE",
-      "priority" : 2,
-      "autheticatorFlow" : true,
-      "flowAlias" : "Copy of browser with hanko with pw with role Password",
-      "userSetupAllowed" : false
-    } ]
-  }, {
-    "id" : "f3953b0b-7f5d-4c12-b8e9-31a80787c249",
-    "alias" : "Copy of browser with hanko with pw with role Password",
-    "description" : "Password",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticator" : "auth-password-form",
-      "authenticatorFlow" : false,
-      "requirement" : "REQUIRED",
-      "priority" : 2,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    } ]
-  }, {
-    "id" : "2208d67d-2e16-4853-8869-c26cb6a59c9a",
-    "alias" : "Copy of browser with hanko with pw with role Passwordless",
-    "description" : "Passwordless",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticatorConfig" : "hanko api",
-      "authenticator" : "hanko-multi-authenticator",
-      "authenticatorFlow" : false,
-      "requirement" : "REQUIRED",
-      "priority" : 3,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    } ]
-  }, {
-    "id" : "196abe4a-337f-4437-81b3-f2f2b229290f",
-    "alias" : "Copy of browser with hanko with pw with role browser with hanko with pw forms",
-    "description" : "Username, password, otp and other auth forms.",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticator" : "auth-username-form",
-      "authenticatorFlow" : false,
-      "requirement" : "REQUIRED",
-      "priority" : 0,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    }, {
-      "authenticatorFlow" : true,
-      "requirement" : "REQUIRED",
-      "priority" : 3,
-      "autheticatorFlow" : true,
-      "flowAlias" : "Copy of browser with hanko with pw with role Authentication",
-      "userSetupAllowed" : false
-    }, {
-      "authenticatorFlow" : true,
-      "requirement" : "CONDITIONAL",
-      "priority" : 4,
-      "autheticatorFlow" : true,
-      "flowAlias" : "isadmin",
       "userSetupAllowed" : false
     } ]
   }, {
@@ -1659,37 +1527,6 @@
       "priority" : 20,
       "autheticatorFlow" : true,
       "flowAlias" : "Account verification options",
-      "userSetupAllowed" : false
-    } ]
-  }, {
-    "id" : "6099f6bf-7728-420a-bcc1-09ca1151819d",
-    "alias" : "Password",
-    "description" : "Password",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticator" : "auth-password-form",
-      "authenticatorFlow" : false,
-      "requirement" : "REQUIRED",
-      "priority" : 0,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    } ]
-  }, {
-    "id" : "38b764d8-409a-41a6-bf4d-a20752b8398b",
-    "alias" : "Passwordless",
-    "description" : "Passwordless",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticatorConfig" : "hanko api",
-      "authenticator" : "hanko-multi-authenticator",
-      "authenticatorFlow" : false,
-      "requirement" : "REQUIRED",
-      "priority" : 0,
-      "autheticatorFlow" : false,
       "userSetupAllowed" : false
     } ]
   }, {
@@ -1796,9 +1633,9 @@
       "userSetupAllowed" : false
     } ]
   }, {
-    "id" : "49c412d8-16ef-4f54-af79-46d4e70f436d",
-    "alias" : "browser with hanko with pw",
-    "description" : "browser based authentication with hanko",
+    "id" : "cb0c72b1-1a59-4817-9534-5211adb7178f",
+    "alias" : "browser flow with hanko - 2FA",
+    "description" : "browser based authentication with hanko as second factor",
     "providerId" : "basic-flow",
     "topLevel" : true,
     "builtIn" : false,
@@ -1828,12 +1665,123 @@
       "requirement" : "ALTERNATIVE",
       "priority" : 30,
       "autheticatorFlow" : true,
-      "flowAlias" : "browser with hanko with pw forms",
+      "flowAlias" : "browser flow with hanko - 2FA authentication forms",
       "userSetupAllowed" : false
     } ]
   }, {
-    "id" : "fcab9718-5ef6-4268-8763-65962d0a17c4",
-    "alias" : "browser with hanko with pw forms",
+    "id" : "b240c35b-b0a1-4ecc-92bd-1392b1788810",
+    "alias" : "browser flow with hanko - 2FA authentication forms",
+    "description" : "Username, password, otp and other auth forms.",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticator" : "auth-username-password-form",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 3,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorConfig" : "browser flow with hanko - 2FA browser flow with hanko - alternative hanko api",
+      "authenticator" : "hanko-multi-authenticator",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 5,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorFlow" : true,
+      "requirement" : "CONDITIONAL",
+      "priority" : 6,
+      "autheticatorFlow" : true,
+      "flowAlias" : "browser flow with hanko - 2FA isadmin",
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "f61168e0-59d1-4d32-97cc-6536604ed42c",
+    "alias" : "browser flow with hanko - 2FA isadmin",
+    "description" : "",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticatorConfig" : "browser flow with hanko - 2FA browser flow with hanko - alternative isadmin",
+      "authenticator" : "conditional-user-role",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 0,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticator" : "deny-access-authenticator",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 1,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "1286f0e2-d698-423a-9fbe-0ea806d7e361",
+    "alias" : "browser flow with hanko - alternative",
+    "description" : "browser based authentication with hanko as alternative",
+    "providerId" : "basic-flow",
+    "topLevel" : true,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticator" : "auth-cookie",
+      "authenticatorFlow" : false,
+      "requirement" : "ALTERNATIVE",
+      "priority" : 10,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticator" : "auth-spnego",
+      "authenticatorFlow" : false,
+      "requirement" : "DISABLED",
+      "priority" : 20,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticator" : "identity-provider-redirector",
+      "authenticatorFlow" : false,
+      "requirement" : "ALTERNATIVE",
+      "priority" : 25,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorFlow" : true,
+      "requirement" : "ALTERNATIVE",
+      "priority" : 30,
+      "autheticatorFlow" : true,
+      "flowAlias" : "browser flow with hanko - alternative authentication forms",
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "92558e56-d19d-4996-b6e4-83ae1d4d4d6f",
+    "alias" : "browser flow with hanko - alternative alternative",
+    "description" : "Authentication",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticatorFlow" : true,
+      "requirement" : "ALTERNATIVE",
+      "priority" : 1,
+      "autheticatorFlow" : true,
+      "flowAlias" : "browser flow with hanko - alternative hanko",
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorFlow" : true,
+      "requirement" : "ALTERNATIVE",
+      "priority" : 2,
+      "autheticatorFlow" : true,
+      "flowAlias" : "browser flow with hanko - alternative password",
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "d01a3d44-a9d2-4d4c-bc94-9554ffdaad99",
+    "alias" : "browser flow with hanko - alternative authentication forms",
     "description" : "Username, password, otp and other auth forms.",
     "providerId" : "basic-flow",
     "topLevel" : false,
@@ -1848,9 +1796,70 @@
     }, {
       "authenticatorFlow" : true,
       "requirement" : "REQUIRED",
-      "priority" : 1,
+      "priority" : 3,
       "autheticatorFlow" : true,
-      "flowAlias" : "Authentication",
+      "flowAlias" : "browser flow with hanko - alternative alternative",
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorFlow" : true,
+      "requirement" : "CONDITIONAL",
+      "priority" : 4,
+      "autheticatorFlow" : true,
+      "flowAlias" : "browser flow with hanko - alternative isadmin",
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "3f8ed786-eeb4-4611-babe-430e8c93fea3",
+    "alias" : "browser flow with hanko - alternative hanko",
+    "description" : "",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticatorConfig" : "browser flow with hanko - alternative hanko api",
+      "authenticator" : "hanko-multi-authenticator",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 3,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "9b70c74a-7c5d-4497-ba8d-5fa55a7df343",
+    "alias" : "browser flow with hanko - alternative isadmin",
+    "description" : "",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticatorConfig" : "browser flow with hanko - alternative isadmin",
+      "authenticator" : "conditional-user-role",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 0,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticator" : "deny-access-authenticator",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 1,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "dc16efd9-31d7-4d16-9d32-142df784fdbb",
+    "alias" : "browser flow with hanko - alternative password",
+    "description" : "",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticator" : "auth-password-form",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 2,
+      "autheticatorFlow" : false,
       "userSetupAllowed" : false
     } ]
   }, {
@@ -1979,29 +1988,6 @@
       "userSetupAllowed" : false
     } ]
   }, {
-    "id" : "db5ee24b-532a-4381-a5d5-bfc2f72c45c9",
-    "alias" : "isadmin",
-    "description" : "",
-    "providerId" : "basic-flow",
-    "topLevel" : false,
-    "builtIn" : false,
-    "authenticationExecutions" : [ {
-      "authenticatorConfig" : "isadmin",
-      "authenticator" : "conditional-user-role",
-      "authenticatorFlow" : false,
-      "requirement" : "REQUIRED",
-      "priority" : 0,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    }, {
-      "authenticator" : "deny-access-authenticator",
-      "authenticatorFlow" : false,
-      "requirement" : "REQUIRED",
-      "priority" : 1,
-      "autheticatorFlow" : false,
-      "userSetupAllowed" : false
-    } ]
-  }, {
     "id" : "12a412dd-1260-4178-9dab-93ab44194a17",
     "alias" : "registration",
     "description" : "registration flow",
@@ -2099,25 +2085,40 @@
     } ]
   } ],
   "authenticatorConfig" : [ {
+    "id" : "9732a2f8-9fe7-4263-bd72-bad75f2501cb",
+    "alias" : "browser flow with hanko - 2FA browser flow with hanko - alternative hanko api",
+    "config" : {
+      "hanko.apikey" : "b7082ff8-2503-46da-8518-46b07a03bb26",
+      "hanko.apiurl" : "http://host.docker.internal:9001",
+      "hanko.apikeyid" : "647cd24f-5e91-4b56-8738-7548d8ce3ea2"
+    }
+  }, {
+    "id" : "63762a65-a48d-4dac-938b-53eda06e0197",
+    "alias" : "browser flow with hanko - 2FA browser flow with hanko - alternative isadmin",
+    "config" : {
+      "condUserRole" : "realm-management.realm-admin",
+      "negate" : "true"
+    }
+  }, {
+    "id" : "32112b2c-1ab6-4871-9688-7b0df489dd72",
+    "alias" : "browser flow with hanko - alternative hanko api",
+    "config" : {
+      "hanko.apikey" : "b7082ff8-2503-46da-8518-46b07a03bb26",
+      "hanko.apiurl" : "http://host.docker.internal:9001",
+      "hanko.apikeyid" : "647cd24f-5e91-4b56-8738-7548d8ce3ea2"
+    }
+  }, {
+    "id" : "d4ac19e6-9d28-44ad-b8a2-037707f22bb8",
+    "alias" : "browser flow with hanko - alternative isadmin",
+    "config" : {
+      "condUserRole" : "realm-management.realm-admin",
+      "negate" : "true"
+    }
+  }, {
     "id" : "f2e19fc9-8d5f-420f-9813-f524005d2e7f",
     "alias" : "create unique user config",
     "config" : {
       "require.password.update.after.registration" : "false"
-    }
-  }, {
-    "id" : "9b6a3791-eb93-4429-80f6-7e637a3e4163",
-    "alias" : "hanko api",
-    "config" : {
-      "hanko.apikey" : "b7082ff8-2503-46da-8518-46b07a03bb26",
-      "hanko.apiurl" : "http://localhost:9001",
-      "hanko.apikeyid" : "647cd24f-5e91-4b56-8738-7548d8ce3ea2"
-    }
-  }, {
-    "id" : "bbbb4a80-7dd3-426f-b405-2b82ade53f07",
-    "alias" : "isadmin",
-    "config" : {
-      "condUserRole" : "realm-management.realm-admin",
-      "negate" : "true"
     }
   }, {
     "id" : "504749e0-197b-48ac-9b9b-7a08a5022744",
@@ -2284,7 +2285,7 @@
     "priority" : 1000,
     "config" : { }
   } ],
-  "browserFlow" : "Copy of browser with hanko with pw with role",
+  "browserFlow" : "browser flow with hanko - alternative",
   "registrationFlow" : "registration",
   "directGrantFlow" : "direct grant",
   "resetCredentialsFlow" : "reset credentials",
@@ -2293,17 +2294,18 @@
   "firstBrokerLoginFlow" : "first broker login",
   "attributes" : {
     "cibaBackchannelTokenDeliveryMode" : "poll",
-    "cibaExpiresIn" : "120",
     "cibaAuthRequestedUserHint" : "login_hint",
-    "oauth2DeviceCodeLifespan" : "600",
     "clientOfflineSessionMaxLifespan" : "0",
     "oauth2DevicePollingInterval" : "5",
     "clientSessionIdleTimeout" : "0",
-    "parRequestUriLifespan" : "60",
-    "clientSessionMaxLifespan" : "0",
     "clientOfflineSessionIdleTimeout" : "0",
     "cibaInterval" : "5",
-    "realmReusableOtpCode" : "false"
+    "realmReusableOtpCode" : "false",
+    "cibaExpiresIn" : "120",
+    "oauth2DeviceCodeLifespan" : "600",
+    "parRequestUriLifespan" : "60",
+    "clientSessionMaxLifespan" : "0",
+    "darkMode" : "true"
   },
   "keycloakVersion" : "26.5.2",
   "userManagedAccessAllowed" : false,
