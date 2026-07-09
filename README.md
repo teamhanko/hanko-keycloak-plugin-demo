@@ -68,8 +68,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The prepared realm for the demo application contains 2 authentication flows intended for use as the browser flow:
 
-- `browser with hanko 2FA`: This flow uses Hanko authentication as a second factor after a first factor Password
-- `browser with hanko alternative`: This flow uses Hanko authentication as an alternative first factor to a Password
+- `browser flow with hanko - 2FA`: This flow uses Hanko authentication as a second factor after a first factor Password
+- `browser flow with hanko - alternative`: This flow uses Hanko authentication as an alternative first factor to a Password
 
 These are currently not configured realm wide but rather through client specific overrides. To change the 
 flow, 
