@@ -2088,9 +2088,9 @@
     "id" : "9732a2f8-9fe7-4263-bd72-bad75f2501cb",
     "alias" : "browser flow with hanko - 2FA browser flow with hanko - alternative hanko api",
     "config" : {
-      "hanko.apikey" : "b7082ff8-2503-46da-8518-46b07a03bb26",
-      "hanko.apiurl" : "http://host.docker.internal:9001",
-      "hanko.apikeyid" : "647cd24f-5e91-4b56-8738-7548d8ce3ea2"
+      "hanko.apikey" : "",
+      "hanko.apiurl" : "https://api.hanko.app",
+      "hanko.apikeyid" : ""
     }
   }, {
     "id" : "63762a65-a48d-4dac-938b-53eda06e0197",
@@ -2103,9 +2103,9 @@
     "id" : "32112b2c-1ab6-4871-9688-7b0df489dd72",
     "alias" : "browser flow with hanko - alternative hanko api",
     "config" : {
-      "hanko.apikey" : "b7082ff8-2503-46da-8518-46b07a03bb26",
-      "hanko.apiurl" : "http://host.docker.internal:9001",
-      "hanko.apikeyid" : "647cd24f-5e91-4b56-8738-7548d8ce3ea2"
+      "hanko.apikey" : "",
+      "hanko.apiurl" : "https://api.hanko.app",
+      "hanko.apikeyid" : ""
     }
   }, {
     "id" : "d4ac19e6-9d28-44ad-b8a2-037707f22bb8",

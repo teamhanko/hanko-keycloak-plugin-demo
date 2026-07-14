@@ -87,6 +87,13 @@ flow,
 > `browser with hanko alternative` flow. This way you can log in with one of the preconfigured admin users via 
 >  password and then create WebAuthn/UAF credentials in for users after login. 
 
+#### Configure Hanko-Multi-Authenticator
+
+In the admin console, select the `react-keycloak` realm, then select `Configure` - `Authentication` in the left sidebar.
+For the two flows provided by the realm file (`browser flow with hanko - 2FA`, `browser flow with hanko - alternative`)
+find the `Hanko Multi Authenticator` step and click the cog icon to open the settings. Configure your 
+API credentials under `Hanko API KEY ID` and `Hanko API KEY`. Click `Save`.
+
 ### 5. Logging in with example users
 
 The realm contains 2 example users:
